@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="gu"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>શુભ લગ્ન નિમંત્રણ | દીપક અને નર્મદા</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&amp;family=Noto+Sans+Gujarati:wght@400;600;700&amp;family=Rasa:wght@500;600;700&amp;family=Tiro+Devanagari+Hindi:ital@0;1&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon-dark: #2c040d; --maroon: #58091a; --wine: #781026;
+      --gold: #d4af37; --gold-light: #f6dc88; --gold-dark: #9c741e;
+      --ivory: #fdf6e9; --parchment: #f7ead3; --sunset: #d96b27;
+      --rose: #b8334a; --text-dark: #380912; --text-muted: #6e353f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; overflow-x: hidden; background-color: var(--maroon-dark); color: var(--ivory); font-family: 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; scroll-behavior: smooth; }
+    body.lang-hi { font-family: 'Noto Sans Devanagari', 'Tiro Devanagari Hindi', sans-serif; }
+    .royal-serif { font-family: 'Rasa', 'Tiro Devanagari Hindi', 'Noto Sans Gujarati', serif; }
+    .palace-backdrop { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at 50% 12%, rgba(217, 107, 39, 0.35), transparent 55%), radial-gradient(circle at 20% 80%, rgba(184, 51, 74, 0.25), transparent 50%), linear-gradient(180deg, #3c101b 0%, #58091a 35%, #2c040d 100%); }
+    .fairy-lights { position: fixed; top: 0; left: 0; right: 0; height: 120px; pointer-events: none; z-index: 1; background-image: radial-gradient(circle, var(--gold-light) 1.5px, transparent 2px), radial-gradient(circle, #ffae52 1.2px, transparent 2px); background-size: 65px 55px, 95px 75px; background-position: 0 0, 30px 25px; opacity: 0.45; animation: twinkle 3.5s ease-in-out infinite alternate; }
+    @keyframes twinkle { from { opacity: 0.25; } to { opacity: 0.6; } }
+    .top-bar { position: fixed; top: 12px; right: 12px; z-index: 900; display: flex; gap: 6px; background: rgba(44, 4, 13, 0.88); border: 1px solid var(--gold); border-radius: 30px; padding: 4px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px); }
+    .lang-btn { border: none; background: transparent; color: var(--gold-light); padding: 6px 14px; border-radius: 24px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.25s ease; }
+    .lang-btn.active { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--maroon-dark); box-shadow: 0 2px 8px rgba(212, 175, 55, 0.45); }
+    .envelope-screen { position: fixed; inset: 0; z-index: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 50% 25%, rgba(217, 107, 39, 0.42), transparent 60%), linear-gradient(180deg, #4a0b19 0%, #24030a 100%); transition: opacity 0.9s ease, visibility 0.9s ease, transform 0.9s ease; }
+    .envelope-screen.opened { opacity: 0; visibility: hidden; transform: scale(1.06); pointer-events: none; }
+    .envelope-ganesh { color: var(--gold-light); font-size: 18px; letter-spacing: 1px; margin-bottom: 18px; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+    .envelope-wrapper { position: relative; width: min(340px, 90vw); height: 230px; cursor: pointer; perspective: 1000px; }
+    .envelope-body { position: relative; width: 100%; height: 100%; background: linear-gradient(145deg, #6b0d21, #430613); border: 2px solid var(--gold); border-radius: 10px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 0 25px rgba(212, 175, 55, 0.2); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 24px; }
+    .envelope-body::before { content: ""; position: absolute; inset: 8px; border: 1px dashed rgba(246, 220, 136, 0.5); border-radius: 6px; pointer-events: none; }
+    .envelope-flap { position: absolute; top: 0; left: 0; width: 100%; height: 55%; background: linear-gradient(180deg, #7d1128, #520817); clip-path: polygon(0 0, 100% 0, 50% 100%); border-top: 2px solid var(--gold); transform-origin: top center; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1); z-index: 3; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+    .envelope-wrapper.animating .envelope-flap { transform: rotateX(180deg); }
+    .wax-seal { position: absolute; top: 44%; left: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold), var(--gold-dark)); border: 3px solid #fff3c4; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6); z-index: 4; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--maroon-dark); font-weight: 700; font-size: 13px; line-height: 1.2; transition: transform 0.5s ease, opacity 0.5s ease; animation: sealPulse 2.2s infinite ease-in-out; }
+    .envelope-wrapper.animating .wax-seal { opacity: 0; transform: translate(-50%, -80%) scale(0.7); }
+    @keyframes sealPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(246, 220, 136, 0.5), 0 6px 18px rgba(0,0,0,0.6); } 50% { box-shadow: 0 0 0 12px rgba(246, 220, 136, 0), 0 6px 18px rgba(0,0,0,0.6); } }
+    .envelope-names { position: relative; z-index: 2; font-size: 22px; font-weight: 700; color: var(--gold-light); text-shadow: 0 2px 6px rgba(0,0,0,0.7); }
+    .envelope-tap-hint { margin-top: 24px; color: var(--ivory); font-size: 15px; background: rgba(212, 175, 55, 0.16); border: 1px solid rgba(212, 175, 55, 0.5); padding: 10px 22px; border-radius: 30px; animation: bounceHint 1.8s infinite; }
+    @keyframes bounceHint { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .video-overlay { position: fixed; inset: 0; z-index: 850; background: #140206; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.7s ease; }
+    .video-overlay.active { display: flex; opacity: 1; }
+    .opening-video-player { width: 100%; height: 100%; max-width: 560px; object-fit: cover; border-left: 2px solid rgba(212, 175, 55, 0.35); border-right: 2px solid rgba(212, 175, 55, 0.35); }
+    .skip-video-btn { position: fixed; bottom: 26px; right: 20px; z-index: 860; background: rgba(44, 4, 13, 0.85); color: var(--gold-light); border: 1.5px solid var(--gold); border-radius: 30px; padding: 10px 20px; font-size: 14px; font-weight: 700; cursor: pointer; backdrop-filter: blur(6px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6); }
+    .invitation-main { max-width: 680px; margin: 0 auto; padding: 16px 14px 100px; opacity: 0; transform: translateY(20px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .invitation-main.visible { opacity: 1; transform: translateY(0); }
+    .royal-section { position: relative; margin-bottom: 28px; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55); }
+    .cover-card { background: radial-gradient(circle at 50% 18%, rgba(217, 107, 39, 0.35), transparent 55%), linear-gradient(180deg, #5e0a1c 0%, #3a0511 100%); border: 2px solid var(--gold); padding: 0 18px 34px; text-align: center; }
+    .cover-inner-border { border: 1px solid rgba(246, 220, 136, 0.4); border-radius: 12px; margin-top: 14px; padding: 20px 14px 28px; position: relative; }
+    .garland-svg { width: 100%; max-height: 75px; display: block; }
+    .shree-ganesh { font-size: 19px; color: var(--gold-light); font-weight: 700; margin: 8px 0 14px; letter-spacing: 0.5px; }
+    .palace-arch-title { font-size: 14px; color: #f3c892; margin-bottom: 12px; }
+    .couple-hero-names { font-size: clamp(32px, 8vw, 46px); line-height: 1.25; color: var(--gold-light); text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6); margin: 10px 0; }
+    .heart-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px auto; color: var(--gold); font-size: 18px; }
+    .heart-divider::before, .heart-divider::after { content: ""; height: 1px; width: 60px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .cover-date-pill { display: inline-block; margin-top: 10px; padding: 8px 24px; border-radius: 30px; background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(217, 107, 39, 0.25)); border: 1px solid var(--gold); color: var(--ivory); font-size: 17px; font-weight: 600; }
+    .cover-invite-quote { margin-top: 18px; font-size: 15px; line-height: 1.7; color: #f7e6cf; }
+    .photo-section-card { background: linear-gradient(180deg, #4b0816 0%, #2f040d 100%); border: 2px solid var(--gold); padding: 26px 18px; text-align: center; }
+    .section-heading { font-size: 24px; color: var(--gold-light); margin-bottom: 6px; }
+    .section-sub { font-size: 14px; color: #e8c7a3; margin-bottom: 20px; }
+    .portrait-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 500px) { .portrait-grid { grid-template-columns: 1fr; } }
+    .portrait-box { background: rgba(253, 246, 233, 0.05); border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 14px; padding: 18px 12px; }
+    .ornate-frame { width: 170px; height: 200px; margin: 0 auto 14px; border-radius: 85px 85px 14px 14px; border: 4px solid var(--gold); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), inset 0 0 0 3px var(--maroon); overflow: hidden; background: #3c0712; display: flex; align-items: center; justify-content: center; position: relative; }
+    .ornate-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-placeholder { padding: 14px; color: rgba(246, 220, 136, 0.7); font-size: 13px; line-height: 1.5; }
+    .portrait-role { font-size: 13px; color: var(--gold); margin-bottom: 4px; }
+    .portrait-name { font-size: 22px; color: var(--ivory); font-weight: 700; }
+    .couple-frame-large { width: 100%; max-width: 440px; aspect-ratio: 4 / 3; margin: 0 auto 16px; border-radius: 18px; border: 5px solid var(--gold); box-shadow: 0 12px 30px rgba(0,0,0,0.65), 0 0 0 4px rgba(212, 175, 55, 0.2); overflow: hidden; background: #3c0712; display: flex; align-items: center; justify-content: center; }
+    .couple-frame-large img { width: 100%; height: 100%; object-fit: cover; }
+    .couple-caption { font-size: 16px; font-style: italic; color: var(--gold-light); line-height: 1.6; max-width: 460px; margin: 0 auto; }
+    .events-wrapper { display: flex; flex-direction: column; gap: 22px; margin-bottom: 28px; }
+    .physical-card { position: relative; background: radial-gradient(circle at top left, rgba(212, 175, 55, 0.14), transparent 40%), radial-gradient(circle at bottom right, rgba(184, 51, 74, 0.1), transparent 40%), linear-gradient(180deg, var(--ivory) 0%, var(--parchment) 100%); color: var(--text-dark); border: 3px solid var(--maroon); border-radius: 12px; padding: 10px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55); }
+    .physical-card-inner { border: 2px solid var(--gold-dark); border-radius: 8px; padding: 24px 18px; text-align: center; position: relative; }
+    .physical-card-inner::before { content: "❖"; position: absolute; top: 6px; left: 10px; color: var(--maroon); font-size: 16px; }
+    .physical-card-inner::after { content: "❖"; position: absolute; top: 6px; right: 10px; color: var(--maroon); font-size: 16px; }
+    .physical-card.lagn-highlight { border: 3.5px solid var(--gold); background: radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.28), transparent 55%), linear-gradient(180deg, #fffaf0 0%, #f5e2c0 100%); box-shadow: 0 0 28px rgba(212, 175, 55, 0.42), 0 16px 36px rgba(0, 0, 0, 0.65); }
+    .physical-card.lagn-highlight .physical-card-inner { border: 2.5px double var(--maroon); padding-top: 28px; }
+    .lagn-ribbon { display: inline-block; background: linear-gradient(135deg, var(--maroon), var(--wine)); color: var(--gold-light); border: 1.5px solid var(--gold); padding: 5px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; margin-bottom: 10px; box-shadow: 0 3px 10px rgba(88, 9, 26, 0.35); }
+    .lagn-toran-svg { width: 180px; height: 34px; display: block; margin: 0 auto 8px; }
+    .rituals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px auto 12px; max-width: 420px; }
+    .ritual-badge { background: rgba(88, 9, 26, 0.06); border: 1px solid rgba(156, 116, 30, 0.55); border-radius: 10px; padding: 9px 6px; font-size: 13.5px; font-weight: 700; color: var(--maroon); display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .shubham-bhavatu { margin-top: 10px; font-size: 14px; font-weight: 700; color: var(--gold-dark); letter-spacing: 0.5px; }
+    .event-shubh-tag { display: inline-block; font-size: 12px; font-weight: 700; color: var(--maroon); border-bottom: 1px solid var(--gold-dark); padding-bottom: 3px; margin-bottom: 10px; }
+    .event-title { font-size: 27px; color: var(--maroon); font-weight: 700; margin-bottom: 10px; }
+    .physical-card.lagn-highlight .event-title { font-size: 31px; }
+    .event-gold-divider { width: 120px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold-dark), transparent); margin: 10px auto 14px; }
+    .event-datetime { font-size: 17px; font-weight: 700; color: #4a0a18; margin-bottom: 6px; }
+    .event-venue-line { font-size: 15px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; }
+    .event-desc { font-size: 14.5px; line-height: 1.65; color: #4f2029; max-width: 480px; margin: 0 auto; }
+    .family-card { background: linear-gradient(180deg, var(--ivory) 0%, var(--parchment) 100%); color: var(--text-dark); border: 3px solid var(--gold); border-radius: 14px; padding: 26px 20px; text-align: center; box-shadow: 0 14px 32px rgba(0,0,0,0.5); margin-bottom: 28px; }
+    .family-message-text { font-size: 16px; line-height: 1.8; color: var(--text-dark); margin: 14px 0 18px; }
+    .family-signature { font-size: 19px; font-weight: 700; color: var(--maroon); border-top: 1px solid rgba(156, 116, 30, 0.4); padding-top: 12px; display: inline-block; min-width: 200px; }
+    .venue-card { background: linear-gradient(180deg, #520918 0%, #31040e 100%); border: 2px solid var(--gold); border-radius: 14px; padding: 28px 20px; text-align: center; box-shadow: 0 14px 32px rgba(0,0,0,0.55); margin-bottom: 28px; }
+    .venue-name { font-size: 23px; color: var(--gold-light); font-weight: 700; margin: 10px 0 8px; }
+    .venue-address { font-size: 15px; line-height: 1.65; color: #f4dfc4; margin-bottom: 18px; }
+    .map-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--maroon-dark); text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 24px; border-radius: 30px; box-shadow: 0 6px 18px rgba(212, 175, 55, 0.4); }
+    .editor-fab { position: fixed; bottom: 18px; right: 16px; z-index: 950; background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--maroon-dark); border: 2px solid #fff3c4; border-radius: 30px; padding: 12px 18px; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65); }
+    .editor-drawer { position: fixed; inset: 0; z-index: 1000; background: rgba(20, 2, 6, 0.92); display: none; flex-direction: column; backdrop-filter: blur(8px); }
+    .editor-drawer.open { display: flex; }
+    .editor-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--maroon); border-bottom: 2px solid var(--gold); }
+    .editor-header h2 { font-size: 18px; color: var(--gold-light); }
+    .editor-close-btn { background: transparent; border: 1px solid var(--gold); color: var(--gold-light); padding: 6px 14px; border-radius: 20px; font-size: 14px; cursor: pointer; }
+    .editor-body { flex: 1; overflow-y: auto; padding: 16px; max-width: 680px; width: 100%; margin: 0 auto; }
+    .editor-group { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .editor-group h3 { font-size: 16px; color: var(--gold-light); margin-bottom: 12px; border-bottom: 1px solid rgba(212, 175, 55, 0.25); padding-bottom: 6px; }
+    .field-label { display: block; font-size: 13px; color: #f3d7b3; margin: 10px 0 5px; }
+    .field-input, .field-textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(212, 175, 55, 0.5); background: #23030a; color: var(--ivory); font-size: 14px; font-family: inherit; }
+    .field-textarea { min-height: 76px; resize: vertical; }
+    .editor-actions { display: flex; flex-direction: column; gap: 10px; margin: 18px 0 36px; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: var(--maroon-dark); border: none; padding: 14px 18px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-secondary { background: transparent; color: var(--gold-light); border: 1px solid var(--gold); padding: 12px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .editor-note { font-size: 12.5px; color: #e7c8a6; line-height: 1.5; margin-top: 6px; }
+  </style>
+</head>
+<body class="">
+  <div class="palace-backdrop"></div>
+  <div class="fairy-lights"></div>
+  <div class="top-bar" role="group" aria-label="ભાષા / भाषा">
+    <button type="button" class="lang-btn active" id="btnLangGu" onclick="setLanguage('gu')">ગુજરાતી</button>
+    <button type="button" class="lang-btn" id="btnLangHi" onclick="setLanguage('hi')">हिन्दी</button>
+  </div>
+
+  <section class="envelope-screen" id="envelopeScreen">
+    <div class="envelope-ganesh" id="envGanesh">॥ શ્રી ગણેશાય નમઃ ॥</div>
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="openEnvelope()">
+      <div class="envelope-flap"></div>
+      <div class="wax-seal" id="envSeal">શુભ<br>લગ્ન</div>
+      <div class="envelope-body"><div class="envelope-names royal-serif" id="envCoupleNames">દિપક (ચિરાગ) &amp; નર્મદા</div></div>
+    </div>
+    <div class="envelope-tap-hint" id="envHint">કંકોત્રી ખોલવા અહીં ટચ કરો</div>
+  </section>
+
+  <section class="video-overlay" id="videoOverlay">
+    <video id="openingVideo" class="opening-video-player" playsinline="" preload="auto" src="opening.mp4"></video>
+    <button type="button" class="skip-video-btn" id="skipVideoBtn" onclick="finishOpeningVideo()">આગળ વધો ⏭</button>
+  </section>
+
+  <main class="invitation-main" id="invitationMain">
+    <section class="royal-section cover-card">
+      <svg class="garland-svg" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 Q75,65 150,0 Q225,65 300,0 Q375,65 450,0 Q525,65 600,0" fill="none" stroke="#d4af37" stroke-width="3"></path>
+        <circle cx="75" cy="33" r="10" fill="#e58b43"></circle><circle cx="75" cy="33" r="6" fill="#f6dc88"></circle>
+        <circle cx="225" cy="33" r="10" fill="#b8334a"></circle><circle cx="225" cy="33" r="5" fill="#f6dc88"></circle>
+        <circle cx="375" cy="33" r="10" fill="#e58b43"></circle><circle cx="375" cy="33" r="6" fill="#f6dc88"></circle>
+        <circle cx="525" cy="33" r="10" fill="#b8334a"></circle><circle cx="525" cy="33" r="5" fill="#f6dc88"></circle>
+      </svg>
+      <div class="cover-inner-border">
+        <div class="shree-ganesh" id="coverGanesh">॥ શ્રી ગણેશાય નમઃ ॥</div>
+        <div class="palace-arch-title" id="coverSubtitle">શાહી રાજસ્થાની શુભ લગ્ન નિમંત્રણ</div>
+        <h1 class="couple-hero-names royal-serif" id="coverCoupleNames">દિપક (ચિરાગ)<br><span style="font-size:0.55em;color:#f3c892;">સંગે</span><br>નર્મદા</h1>
+        <div class="heart-divider">❦</div>
+        <div class="cover-date-pill" id="coverDate">૧૦ ફેબ્રુઆરી ૨૦૨૭</div>
+        <p class="cover-invite-quote" id="coverQuote">મંગલ પ્રસંગે આપની સ્નેહભરી ઉપસ્થિતિ અમારા પરિવારના આનંદને બમણો કરશે.</p>
+      </div>
+    </section>
+
+    <section class="royal-section photo-section-card">
+      <h2 class="section-heading royal-serif" id="portraitsHeading">વર અને વધૂ</h2>
+      <p class="section-sub" id="portraitsSub">મંગલ પરિણયના શુભ પાત્રો</p>
+      <div class="portrait-grid">
+        <div class="portrait-box">
+          <div class="ornate-frame" id="groomFrame"><img src="groom.jpg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">વરરાજાનો ફોટો (groom.jpg)</div></div>
+          <div class="portrait-role" id="groomRoleLabel">ચિરંજીવી</div>
+          <div class="portrait-name royal-serif" id="displayGroomName">દિપક (ચિરાગ)</div>
+        </div>
+        <div class="portrait-box">
+          <div class="ornate-frame" id="brideFrame"><img src="bride.jpg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">વધૂનો ફોટો (bride.jpg)</div></div>
+          <div class="portrait-role" id="brideRoleLabel">સૌભાગ્યકાંક્ષિણી</div>
+          <div class="portrait-name royal-serif" id="displayBrideName">નર્મદા</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="royal-section photo-section-card">
+      <h2 class="section-heading royal-serif" id="couplePhotoHeading">શુભ પરિણય</h2>
+      <p class="section-sub" id="couplePhotoSub">બે હૃદયોનું પવિત્ર મિલન</p>
+      <div class="couple-frame-large" id="coupleFrame"><img src="couple.jpg" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><div class="photo-placeholder" style="display:none;">કપલ ફોટો (couple.jpg)</div></div>
+      <p class="couple-caption" id="displayCoupleCaption">"સાત જન્મોના સાથની શરૂઆત, આપના આશીર્વાદ સાથે..."</p>
+    </section>
+
+    <section class="events-wrapper">
+      <article class="physical-card"><div class="physical-card-inner"><div class="event-shubh-tag" id="ev1Tag">॥ શુભ પ્રસંગ ૧ ॥</div><h3 class="event-title royal-serif" id="ev1Title">ગણેશ સ્થાપના</h3><div class="event-gold-divider"></div><div class="event-datetime" id="ev1DateTime">૮ ફેબ્રુઆરી ૨૦૨૭ • સવારે ૯:૦૦ કલાકે</div><div class="event-venue-line" id="ev1Venue">નિવાસ સ્થાન</div><p class="event-desc" id="ev1Desc">વિઘ્નહર્તા શ્રી ગણેશજીની પૂજા અને મંડપ મુહૂર્તનો મંગલ પ્રારંભ.</p></div></article>
+      <article class="physical-card"><div class="physical-card-inner"><div class="event-shubh-tag" id="ev2Tag">॥ શુભ પ્રસંગ ૨ ॥</div><h3 class="event-title royal-serif" id="ev2Title">પ્રીતિભોજન</h3><div class="event-gold-divider"></div><div class="event-datetime" id="ev2DateTime">૯ ફેબ્રુઆરી ૨૦૨૭ • સાંજે ૭:૦૦ કલાકે</div><div class="event-venue-line" id="ev2Venue">માં સંતોષી આધાર કેન્દ્ર, ગ્રામ પંચાયતની નજીક, સાંતપુર, આબુરોડ </div><p class="event-desc" id="ev2Desc">સપરિવાર સ્નેહમિલન અને ભોજન સમારંભમાં આપનું હાર્દિક સ્વાગત છે.</p></div></article>
+
+      <!-- Highlighted Lagn Samaroh Card with Indian Wedding Motifs & Rituals -->
+      <article class="physical-card lagn-highlight">
+        <div class="physical-card-inner">
+          <svg class="lagn-toran-svg" viewBox="0 0 200 40" aria-hidden="true">
+            <path d="M10,4 Q55,34 100,4 Q145,34 190,4" fill="none" stroke="#58091a" stroke-width="2.5"></path>
+            <circle cx="55" cy="19" r="5" fill="#d96b27"></circle><circle cx="100" cy="6" r="6" fill="#d4af37"></circle><circle cx="145" cy="19" r="5" fill="#b8334a"></circle>
+          </svg>
+          <div class="lagn-ribbon" id="lagnRibbon">✨ મુખ્ય શુભ પ્રસંગ ✨</div><br>
+          <div class="event-shubh-tag" id="ev3Tag">॥ શુભ પ્રસંગ ૩ ॥</div>
+          <h3 class="event-title royal-serif" id="ev3Title">લગ્ન સમારોહ</h3>
+          <div class="event-gold-divider"></div>
+          <div class="event-datetime" id="ev3DateTime">૧૦ ફેબ્રુઆરી ૨૦૨૭ • શુભ લગ્ન મુહૂર્ત</div>
+          <div class="event-venue-line" id="ev3Venue">ગુજરાત</div>
+          <p class="event-desc" id="ev3Desc">જાન આગમન, હસ્તમેળાપ અને સપ્તપદીના પવિત્ર મંગલ ફેરા.</p>
+          <div class="rituals-grid">
+            <div class="ritual-badge" id="ritual1">🐎 જાન આગમન</div>
+            <div class="ritual-badge" id="ritual2">🌺 વરમાળા</div>
+            <div class="ritual-badge" id="ritual3">🤝 હસ્તમેળાપ</div>
+            <div class="ritual-badge" id="ritual4">🔥 સપ્તપદી ફેરા</div>
+          </div>
+          <div class="shubham-bhavatu" id="shubhamBhavatu">॥ શુભમ ભવતુ ॥</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="family-card">
+      <h2 class="section-heading royal-serif" style="color:var(--maroon);" id="familyHeading">સ્નેહભર્યું નિમંત્રણ</h2>
+      <p class="family-message-text" id="displayFamilyMsg">પરમ કૃપાળુ પરમાત્માની અસીમ કૃપાથી અમારા પરિવારના શુભ પ્રસંગે આપની ઉપસ્થિતિ પ્રાર્થનીય છે. આપ પધારી નવદંપતીને આશીર્વાદ આપશો.</p>
+      <div class="family-signature royal-serif" id="displayFamilyNames">નિમંત્રક: સમસ્ત પરિવાર</div>
+    </section>
+
+    <section class="venue-card">
+      <h2 class="section-heading royal-serif" id="venueHeading">શુભ લગ્ન સ્થળ</h2>
+      <div class="venue-name royal-serif" id="displayVenueName">આબુરોડ </div>
+      <p class="venue-address" id="displayVenueAddress">માં સંતોષી આધાર કેન્દ્ર, ગ્રામ પંચાયતની નજીક, સાંતપુર, આબુરોડ </p>
+      <a class="map-btn" id="venueMapBtn" href="https://maps.app.goo.gl/xsEb7KhWxFy89SMT9" target="_blank" rel="noopener noreferrer">📍 <span id="mapBtnLabel">ગૂગલ મેપ્સમાં રસ્તો જુઓ</span></a>
+    </section>
+  </main>
+
+  
+
+  
+
+  <script id="wedding-data-script">window.IS_GUEST_MODE = true;
+window.EMBEDDED_WEDDING_DATA = {"lang":"gu","groomName":{"gu":"દિપક (ચિરાગ)","hi":"दिपक (चिराग)"},"brideName":{"gu":"નર્મદા","hi":"नर्मदा"},"weddingDate":{"gu":"૧૦ ફેબ્રુઆરી ૨૦૨૭","hi":"१० फरवरी २०२७"},"coupleCaption":{"gu":"\"સાત જન્મોના સાથની શરૂઆત, આપના આશીર્વાદ સાથે...\"","hi":"\"सात जन्मों के साथ की शुरुआत, आपके आशीर्वाद के साथ...\""},"familyMsg":{"gu":"પરમ કૃપાળુ પરમાત્માની અસીમ કૃપાથી અમારા પરિવારના શુભ પ્રસંગે આપની ઉપસ્થિતિ પ્રાર્થનીય છે. આપ પધારી નવદંપતીને આશીર્વાદ આપશો.","hi":"परम कृपालु परमात्मा की असीम कृपा से हमारे परिवार के शुभ अवसर पर आपकी उपस्थिति प्रार्थनीय है। कृपया पधारकर नवदंपति को अपना आशीर्वाद दें।"},"familyNames":{"gu":"નિમંત્રક: સમસ્ત પરિવાર","hi":"निमंत्रक: समस्त परिवार"},"venueName":{"gu":"આબુરોડ ","hi":"आबुरोड "},"venueAddress":{"gu":"માં સંતોષી આધાર કેન્દ્ર, ગ્રામ પંચાયતની નજીક, સાંતપુર, આબુરોડ ","hi":"मां संतोषी आधार केंद्र, ग्राम पंचायत से नजदीक, सांतपुर, आबुरोड "},"mapUrl":"https://maps.app.goo.gl/xsEb7KhWxFy89SMT9","groomPhoto":"groom.jpg","bridePhoto":"bride.jpg","couplePhoto":"couple.jpg","events":[{"title":{"gu":"ગણેશ સ્થાપના","hi":"गणेश स्थापना"},"datetime":{"gu":"૮ ફેબ્રુઆરી ૨૦૨૭ • સવારે ૯:૦૦ કલાકે","hi":"८ फरवरी २०२७ • प्रातः ९:०० बजे"},"venue":{"gu":"નિવાસ સ્થાન","hi":"निवास स्थान"},"desc":{"gu":"વિઘ્નહર્તા શ્રી ગણેશજીની પૂજા અને મંડપ મુહૂર્તનો મંગલ પ્રારંભ.","hi":"विघ्नहर्ता श्री गणेशजी की पूजा और मंडप मुहूर्त का मंगल प्रारंभ।"}},{"title":{"gu":"પ્રીતિભોજન","hi":"प्रीतिभोज"},"datetime":{"gu":"૯ ફેબ્રુઆરી ૨૦૨૭ • સાંજે ૭:૦૦ કલાકે","hi":"९ फरवरी २०२७ • सायं ७:०० बजे"},"venue":{"gu":"માં સંતોષી આધાર કેન્દ્ર, ગ્રામ પંચાયતની નજીક, સાંતપુર, આબુરોડ ","hi":"मां संतोषी आधार केंद्र, ग्राम पंचायत से नजदीक, सांतपुर, आबुरोड "},"desc":{"gu":"સપરિવાર સ્નેહમિલન અને ભોજન સમારંભમાં આપનું હાર્દિક સ્વાગત છે.","hi":"सपरिवार स्नेहमिलन और भोज समारोह में आपका हार्दिक स्वागत है।"}},{"title":{"gu":"લગ્ન સમારોહ","hi":"विवाह समारोह"},"datetime":{"gu":"૧૦ ફેબ્રુઆરી ૨૦૨૭ • શુભ લગ્ન મુહૂર્ત","hi":"१० फरवरी २०२७ • शुभ विवाह मुहूर्त"},"venue":{"gu":"ગુજરાત","hi":"गुजरात"},"desc":{"gu":"જાન આગમન, હસ્તમેળાપ અને સપ્તપદીના પવિત્ર મંગલ ફેરા.","hi":"बारात आगमन, हस्तमेलाप और सप्तपदी के पवित्र मंगल फेरे।"}}]};</script>
+
+  <script>
+    const LANG_TEXT = {
+      gu: {
+        ganesh: "॥ શ્રી ગણેશાય નમઃ ॥", seal: "શુભ<br>લગ્ન", envHint: "કંકોત્રી ખોલવા અહીં ટચ કરો", skipVideo: "આગળ વધો ⏭",
+        subtitle: "શાહી રાજસ્થાની શુભ લગ્ન નિમંત્રણ", withWord: "સંગે",
+        coverQuote: "મંગલ પ્રસંગે આપની સ્નેહભરી ઉપસ્થિતિ અમારા પરિવારના આનંદને બમણો કરશે.",
+        portraitsHeading: "વર અને વધૂ", portraitsSub: "મંગલ પરિણયના શુભ પાત્રો",
+        groomRole: "ચિરંજીવી", brideRole: "સૌભાગ્યકાંક્ષિણી",
+        groomPh: "વરરાજાનો ફોટો (groom.jpg)", bridePh: "વધૂનો ફોટો (bride.jpg)",
+        coupleHeading: "શુભ પરિણય", coupleSub: "બે હૃદયોનું પવિત્ર મિલન", couplePh: "કપલ ફોટો (couple.jpg)",
+        evTags: ["॥ શુભ પ્રસંગ ૧ ॥", "॥ શુભ પ્રસંગ ૨ ॥", "॥ શુભ પ્રસંગ ૩ ॥"],
+        lagnRibbon: "✨ મુખ્ય શુભ પ્રસંગ ✨",
+        rituals: ["🐎 જાન આગમન", "🌺 વરમાળા", "🤝 હસ્તમેળાપ", "🔥 સપ્તપદી ફેરા"],
+        shubham: "॥ શુભમ ભવતુ ॥",
+        familyHeading: "સ્નેહભર્યું નિમંત્રણ", venueHeading: "શુભ લગ્ન સ્થળ", mapBtn: "ગૂગલ મેપ્સમાં રસ્તો જુઓ",
+        fab: "કંકોત્રી એડિટ કરો", edTitle: "કંકોત્રી એડિટર (ગુજરાતી)", edClose: "બંધ કરો ✕",
+        saveBtn: "💾 ફેરફાર સાચવો", copyBtn: "📋 ફાઈનલ કોડ કોપી કરો", exportBtn: "📥 ફાઈનલ કંકોત્રી ડાઉનલોડ કરો", resetBtn: "↺ મૂળ વિગતો ફરીથી સેટ કરો"
+      },
+      hi: {
+        ganesh: "॥ श्री गणेशाय नमः ॥", seal: "शुभ<br>विवाह", envHint: "निमंत्रण खोलने के लिए यहाँ स्पर्श करें", skipVideo: "आगे बढ़ें ⏭",
+        subtitle: "शाही राजस्थानी शुभ विवाह निमंत्रण", withWord: "संग",
+        coverQuote: "इस मंगल अवसर पर आपकी स्नेहपूर्ण उपस्थिति हमारे परिवार की खुशियों को दोगुना कर देगी।",
+        portraitsHeading: "वर एवं वधू", portraitsSub: "मंगल परिणय के शुभ पात्र",
+        groomRole: "चिरंजीवी", brideRole: "सौभाग्यकांक्षिणी",
+        groomPh: "वर का फोटो (groom.jpg)", bridePh: "वधू का फोटो (bride.jpg)",
+        coupleHeading: "शुभ परिणय", coupleSub: "दो हृदयों का पवित्र मिलन", couplePh: "कपल फोटो (couple.jpg)",
+        evTags: ["॥ शुभ प्रसंग १ ॥", "॥ शुभ प्रसंग २ ॥", "॥ शुभ प्रसंग ३ ॥"],
+        lagnRibbon: "✨ मुख्य शुभ प्रसंग ✨",
+        rituals: ["🐎 बारात आगमन", "🌺 वरमाला", "🤝 हस्तमेलाप", "🔥 सप्तपदी फेरे"],
+        shubham: "॥ शुभम भवतु ॥",
+        familyHeading: "स्नेहभरा निमंत्रण", venueHeading: "शुभ विवाह स्थल", mapBtn: "गूगल मैप्स में रास्ता देखें",
+        fab: "निमंत्रण संपादित करें", edTitle: "निमंत्रण संपादक (हिन्दी)", edClose: "बंद करें ✕",
+        saveBtn: "💾 बदलाव सेव करें", copyBtn: "📋 फाइनल कोड कॉपी करें", exportBtn: "📥 फाइनल निमंत्रण डाउनलोड करें", resetBtn: "↺ डिफ़ॉल्ट विवरण रीसेट करें"
+      }
+    };
+
+    function getDefaultData() {
+      return {
+        lang: "gu",
+        groomName: { gu: "દીપક", hi: "दीपक" }, brideName: { gu: "નર્મદા", hi: "नर्मदा" },
+        weddingDate: { gu: "૧૦ ફેબ્રુઆરી ૨૦૨૭", hi: "१० फरवरी २०२७" },
+        coupleCaption: { gu: "\"સાત જન્મોના સાથની શરૂઆત, આપના આશીર્વાદ સાથે...\"", hi: "\"सात जन्मों के साथ की शुरुआत, आपके आशीर्वाद के साथ...\"" },
+        familyMsg: { gu: "પરમ કૃપાળુ પરમાત્માની અસીમ કૃપાથી અમારા પરિવારના શુભ પ્રસંગે આપની ઉપસ્થિતિ પ્રાર્થનીય છે. આપ પધારી નવદંપતીને આશીર્વાદ આપશો.", hi: "परम कृपालु परमात्मा की असीम कृपा से हमारे परिवार के शुभ अवसर पर आपकी उपस्थिति प्रार्थनीय है। कृपया पधारकर नवदंपति को अपना आशीर्वाद दें।" },
+        familyNames: { gu: "નિમંત્રક: સમસ્ત પરિવાર", hi: "निमंत्रक: समस्त परिवार" },
+        venueName: { gu: "ઈસ્કોન મંદિર", hi: "इस्कॉन मंदिर" }, venueAddress: { gu: "મહેસાણા, ગુજરાત, ભારત", hi: "महेसाणा, गुजरात, भारत" },
+        mapUrl: "https://maps.google.com/?q=ISKCON+Temple+Mehsana+Gujarat",
+        groomPhoto: "groom.jpg", bridePhoto: "bride.jpg", couplePhoto: "couple.jpg",
+        events: [
+          { title: { gu: "ગણેશ સ્થાપના", hi: "गणेश स्थापना" }, datetime: { gu: "૮ ફેબ્રુઆરી ૨૦૨૭ • સવારે ૯:૦૦ કલાકે", hi: "८ फरवरी २०२७ • प्रातः ९:०० बजे" }, venue: { gu: "નિવાસ સ્થાન", hi: "निवास स्थान" }, desc: { gu: "વિઘ્નહર્તા શ્રી ગણેશજીની પૂજા અને મંડપ મુહૂર્તનો મંગલ પ્રારંભ.", hi: "विघ्नहर्ता श्री गणेशजी की पूजा और मंडप मुहूर्त का मंगल प्रारंभ।" } },
+          { title: { gu: "પ્રીતિભોજન", hi: "प्रीतिभोज" }, datetime: { gu: "૯ ફેબ્રુઆરી ૨૦૨૭ • સાંજે ૭:૦૦ કલાકે", hi: "९ फरवरी २०२७ • सायं ७:०० बजे" }, venue: { gu: "ઈસ્કોન મંદિર, મહેસાણા", hi: "इस्कॉन मंदिर, महेसाणा" }, desc: { gu: "સપરિવાર સ્નેહમિલન અને ભોજન સમારંભમાં આપનું હાર્દિક સ્વાગત છે.", hi: "सपरिवार स्नेहमिलन और भोज समारोह में आपका हार्दिक स्वागत है।" } },
+          { title: { gu: "લગ્ન સમારોહ", hi: "विवाह समारोह" }, datetime: { gu: "૧૦ ફેબ્રુઆરી ૨૦૨૭ • શુભ લગ્ન મુહૂર્ત", hi: "१० फरवरी २०२७ • शुभ विवाह मुहूर्त" }, venue: { gu: "ઈસ્કોન મંદિર, મહેસાણા, ગુજરાત", hi: "इस्कॉन मंदिर, महेसाणा, गुजरात" }, desc: { gu: "જાન આગમન, હસ્તમેળાપ અને સપ્તપદીના પવિત્ર મંગલ ફેરા.", hi: "बारात आगमन, हस्तमेलाप और सप्तपदी के पवित्र मंगल फेरे।" } }
+        ]
+      };
+    }
+
+    let weddingData = getDefaultData();
+
+    function loadInitialData() {
+      if (window.IS_GUEST_MODE && window.EMBEDDED_WEDDING_DATA) {
+        weddingData = window.EMBEDDED_WEDDING_DATA;
+        document.getElementById("editorFab").style.display = "none";
+        return;
+      }
+      try { const s = localStorage.getItem("royal_kankotri_data_v2"); if (s) weddingData = JSON.parse(s); } catch (e) {}
+    }
+
+    function saveDataLocally() {
+      if (window.IS_GUEST_MODE) return;
+      try { localStorage.setItem("royal_kankotri_data_v2", JSON.stringify(weddingData)); } catch (e) {}
+    }
+
+    function manualSave() {
+      saveDataLocally();
+      renderAll();
+      alert(weddingData.lang === "hi" ? "आपके सभी बदलाव सेव हो गए हैं!" : "તમારા બધા ફેરફારો સાચવી લેવામાં આવ્યા છે!");
+      toggleEditor(false);
+    }
+
+    function openEnvelope() {
+      document.getElementById("envelopeWrapper").classList.add("animating");
+      setTimeout(() => {
+        document.getElementById("envelopeScreen").classList.add("opened");
+        document.getElementById("videoOverlay").classList.add("active");
+        const vid = document.getElementById("openingVideo");
+        vid.onended = finishOpeningVideo;
+        vid.onerror = finishOpeningVideo;
+        const p = vid.play();
+        if (p !== undefined) p.catch(() => { vid.muted = true; vid.play().catch(finishOpeningVideo); });
+      }, 650);
+    }
+
+    function finishOpeningVideo() {
+      const vid = document.getElementById("openingVideo");
+      try { vid.pause(); } catch (e) {}
+      document.getElementById("videoOverlay").classList.remove("active");
+      document.getElementById("invitationMain").classList.add("visible");
+    }
+
+    function setLanguage(lang) { weddingData.lang = lang; saveDataLocally(); renderAll(); syncEditorInputs(); }
+    function updateField(key, val) {
+      const lang = weddingData.lang;
+      if (typeof weddingData[key] === "object" && weddingData[key] !== null) weddingData[key][lang] = val;
+      else weddingData[key] = val;
+      saveDataLocally(); renderAll();
+    }
+    function updateEvent(idx, prop, val) { weddingData.events[idx][prop][weddingData.lang] = val; saveDataLocally(); renderAll(); }
+
+    function renderPhoto(frameId, src, ph) {
+      document.getElementById(frameId).innerHTML = '<img src="' + src + '" alt="" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\';" /><div class="photo-placeholder" style="display:none;">' + ph + '</div>';
+    }
+
+    function renderAll() {
+      const L = weddingData.lang || "gu", T = LANG_TEXT[L];
+      document.body.classList.toggle("lang-hi", L === "hi");
+      document.documentElement.lang = L;
+      document.getElementById("btnLangGu").classList.toggle("active", L === "gu");
+      document.getElementById("btnLangHi").classList.toggle("active", L === "hi");
+      const groom = weddingData.groomName[L] || weddingData.groomName.gu;
+      const bride = weddingData.brideName[L] || weddingData.brideName.gu;
+      document.getElementById("envGanesh").textContent = T.ganesh;
+      document.getElementById("envSeal").innerHTML = T.seal;
+      document.getElementById("envCoupleNames").textContent = groom + " & " + bride;
+      document.getElementById("envHint").textContent = T.envHint;
+      document.getElementById("skipVideoBtn").textContent = T.skipVideo;
+      document.getElementById("coverGanesh").textContent = T.ganesh;
+      document.getElementById("coverSubtitle").textContent = T.subtitle;
+      document.getElementById("coverCoupleNames").innerHTML = groom + '<br><span style="font-size:0.55em;color:#f3c892;">' + T.withWord + '</span><br>' + bride;
+      document.getElementById("coverDate").textContent = weddingData.weddingDate[L];
+      document.getElementById("coverQuote").textContent = T.coverQuote;
+      document.getElementById("portraitsHeading").textContent = T.portraitsHeading;
+      document.getElementById("portraitsSub").textContent = T.portraitsSub;
+      document.getElementById("groomRoleLabel").textContent = T.groomRole;
+      document.getElementById("brideRoleLabel").textContent = T.brideRole;
+      document.getElementById("displayGroomName").textContent = groom;
+      document.getElementById("displayBrideName").textContent = bride;
+      renderPhoto("groomFrame", weddingData.groomPhoto || "groom.jpg", T.groomPh);
+      renderPhoto("brideFrame", weddingData.bridePhoto || "bride.jpg", T.bridePh);
+      document.getElementById("couplePhotoHeading").textContent = T.coupleHeading;
+      document.getElementById("couplePhotoSub").textContent = T.coupleSub;
+      renderPhoto("coupleFrame", weddingData.couplePhoto || "couple.jpg", T.couplePh);
+      document.getElementById("displayCoupleCaption").textContent = weddingData.coupleCaption[L];
+      for (let i = 0; i < 3; i++) {
+        const n = i + 1, ev = weddingData.events[i];
+        document.getElementById("ev" + n + "Tag").textContent = T.evTags[i];
+        document.getElementById("ev" + n + "Title").textContent = ev.title[L];
+        document.getElementById("ev" + n + "DateTime").textContent = ev.datetime[L];
+        document.getElementById("ev" + n + "Venue").textContent = ev.venue[L];
+        document.getElementById("ev" + n + "Desc").textContent = ev.desc[L];
+      }
+      document.getElementById("lagnRibbon").textContent = T.lagnRibbon;
+      for (let r = 0; r < 4; r++) document.getElementById("ritual" + (r + 1)).textContent = T.rituals[r];
+      document.getElementById("shubhamBhavatu").textContent = T.shubham;
+      document.getElementById("familyHeading").textContent = T.familyHeading;
+      document.getElementById("displayFamilyMsg").textContent = weddingData.familyMsg[L];
+      document.getElementById("displayFamilyNames").textContent = weddingData.familyNames[L];
+      document.getElementById("venueHeading").textContent = T.venueHeading;
+      document.getElementById("displayVenueName").textContent = weddingData.venueName[L];
+      document.getElementById("displayVenueAddress").textContent = weddingData.venueAddress[L];
+      document.getElementById("mapBtnLabel").textContent = T.mapBtn;
+      document.getElementById("venueMapBtn").href = weddingData.mapUrl || "#";
+      document.getElementById("fabLabel").textContent = T.fab;
+      document.getElementById("editorTitle").textContent = T.edTitle;
+      document.getElementById("editorCloseBtn").textContent = T.edClose;
+      document.getElementById("btnSaveChanges").textContent = T.saveBtn;
+      document.getElementById("btnCopyHtml").textContent = T.copyBtn;
+      document.getElementById("btnExportHtml").textContent = T.exportBtn;
+      document.getElementById("btnResetDefault").textContent = T.resetBtn;
+    }
+
+    function syncEditorInputs() {
+      const L = weddingData.lang || "gu";
+      document.getElementById("inpGroomName").value = weddingData.groomName[L];
+      document.getElementById("inpBrideName").value = weddingData.brideName[L];
+      document.getElementById("inpWeddingDate").value = weddingData.weddingDate[L];
+      document.getElementById("inpCoupleCaption").value = weddingData.coupleCaption[L];
+      document.getElementById("inpGroomPhoto").value = weddingData.groomPhoto || "groom.jpg";
+      document.getElementById("inpBridePhoto").value = weddingData.bridePhoto || "bride.jpg";
+      document.getElementById("inpCouplePhoto").value = weddingData.couplePhoto || "couple.jpg";
+      for (let i = 0; i < 3; i++) {
+        const n = i + 1;
+        document.getElementById("inpEv" + n + "Title").value = weddingData.events[i].title[L];
+        document.getElementById("inpEv" + n + "DateTime").value = weddingData.events[i].datetime[L];
+        document.getElementById("inpEv" + n + "Venue").value = weddingData.events[i].venue[L];
+        document.getElementById("inpEv" + n + "Desc").value = weddingData.events[i].desc[L];
+      }
+      document.getElementById("inpVenueName").value = weddingData.venueName[L];
+      document.getElementById("inpVenueAddress").value = weddingData.venueAddress[L];
+      document.getElementById("inpMapUrl").value = weddingData.mapUrl;
+      document.getElementById("inpFamilyMsg").value = weddingData.familyMsg[L];
+      document.getElementById("inpFamilyNames").value = weddingData.familyNames[L];
+    }
+
+    function toggleEditor(show) {
+      const d = document.getElementById("editorDrawer");
+      if (show) { syncEditorInputs(); d.classList.add("open"); d.setAttribute("aria-hidden", "false"); }
+      else { d.classList.remove("open"); d.setAttribute("aria-hidden", "true"); }
+    }
+
+    function resetToDefaults() { localStorage.removeItem("royal_kankotri_data_v2"); weddingData = getDefaultData(); renderAll(); syncEditorInputs(); }
+
+    function buildGuestHtmlString() {
+      const clone = document.documentElement.cloneNode(true);
+      const drawer = clone.querySelector("#editorDrawer"), fab = clone.querySelector("#editorFab");
+      if (drawer) drawer.remove(); if (fab) fab.remove();
+      const es = clone.querySelector("#envelopeScreen"), ew = clone.querySelector("#envelopeWrapper"), vo = clone.querySelector("#videoOverlay"), im = clone.querySelector("#invitationMain");
+      if (es) es.classList.remove("opened"); if (ew) ew.classList.remove("animating"); if (vo) vo.classList.remove("active"); if (im) im.classList.remove("visible");
+      const ds = clone.querySelector("#wedding-data-script");
+      const safeJson = JSON.stringify(weddingData).replace(/</g, "\\u003c");
+      if (ds) ds.textContent = "window.IS_GUEST_MODE = true;\nwindow.EMBEDDED_WEDDING_DATA = " + safeJson + ";";
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
+
+    function copyGuestHtml() {
+      const html = buildGuestHtmlString();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(html).then(() => alert(weddingData.lang === "hi" ? "फाइनल कोड कॉपी हो गया!" : "ફાઈનલ કોડ કોપી થઈ ગયો!")).catch(() => fallbackCopy(html));
+      } else fallbackCopy(html);
+    }
+
+    function fallbackCopy(t) {
+      const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand("copy"); alert(weddingData.lang === "hi" ? "फाइनल कोड कॉपी हो गया!" : "ફાઈનલ કોડ કોપી થઈ ગયો!"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function exportGuestHtml() {
+      const blob = new Blob([buildGuestHtmlString()], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = "index.html"; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+
+    loadInitialData(); renderAll(); syncEditorInputs();
+  </script>
+
+</body></html>
